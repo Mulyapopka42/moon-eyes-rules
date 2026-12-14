@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOON EYES — Правила сервера</title>
+  <style>
+    :root {
+      --bg-main: #09090f;
+      --bg-card: #12121d;
+      --bg-card-hover: #181826;
+      --bg-glass: rgba(18, 18, 29, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(139, 92, 246, 0.45);
+      --text-primary: #f4f4f8;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #8b5cf6;
+      --accent-glow: rgba(139, 92, 246, 0.25);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.09), transparent 40%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #8b5cf6, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-left: 6px;
+    }
+
+    .copy-base-btn {
+      background: rgba(139, 92, 246, 0.14);
+      color: #c4b5fd;
+      border: 1px solid var(--border-accent);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .copy-base-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #131320 0%, #0d0d16 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #c4b5fd;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 680px;
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .stat-value span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #0a0a12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 44px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: none;
+    }
+
+    .clear-search.visible {
+      display: block;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .tip-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-block {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: all 0.25s ease;
+      scroll-margin-top: 90px;
+    }
+
+    .rule-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .rule-card.highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow), 0 10px 30px rgba(139, 92, 246, 0.2);
+      animation: pulseCard 2.2s ease;
+    }
+
+    @keyframes pulseCard {
+      0% { transform: scale(1.01); background: rgba(139, 92, 246, 0.16); }
+      100% { transform: scale(1); background: var(--bg-card); }
+    }
+
+    .rule-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .rule-id-badge {
+      background: rgba(139, 92, 246, 0.18);
+      color: #ddd6fe;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .rule-text {
+      flex: 1;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .copy-anchor-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .copy-anchor-btn:hover {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .punishment-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .punishment-box.severe {
+      border-left-color: var(--red);
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .punishment-box.info {
+      border-left-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .punishment-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-label {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tag-warn {
+      background: var(--amber-bg);
+      color: #fbbf24;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .tag-ban {
+      background: var(--red-bg);
+      color: #f87171;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    footer strong {
+      color: var(--text-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e1b2e;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .rule-top { flex-wrap: wrap; }
+      .copy-anchor-btn { margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">🌙</div>
+        <div class="brand-title">MOON EYES <span>RULES</span></div>
+      </a>
+      <button class="copy-base-btn" id="copyBaseBtn" title="Скопировать ссылку на сайт">
+        🔗 Скопировать ссылку
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge-pill">✦ Официальный свод правил</div>
+      <h1>Правила сервера Moon eyes</h1>
+      <p>
+        Соблюдение этих правил помогает сохранять комфортную, дружелюбную и безопасную атмосферу для каждого участника. Используйте поиск по номеру пункта или ключевым словам.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value"><span>10</span> разделов</div>
+          <div class="stat-label">Все сферы общения и ивентов</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value"><span>20</span> пунктов</div>
+          <div class="stat-label">Чёткие критерии и меры</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value"><span>1 клик</span></div>
+          <div class="stat-label">Копирование ссылки на пункт</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Поиск по номеру пункта (например, 1.1), слову или фразе..."
+        />
+        <button class="clear-search" id="clearSearch" title="Очистить поиск">✕</button>
+      </div>
+
+      <div class="categories" id="categoryButtons">
+        <button class="cat-btn active" data-cat="all">Все разделы</button>
+        <button class="cat-btn" data-cat="respect">Уважение и травля</button>
+        <button class="cat-btn" data-cat="conflicts">Конфликты и спам</button>
+        <button class="cat-btn" data-cat="content">Реклама и 18+</button>
+        <button class="cat-btn" data-cat="security">Модерация и безопасность</button>
+        <button class="cat-btn" data-cat="voice">Голосовые и ивенты</button>
+        <button class="cat-btn" data-cat="general">Общие положения</button>
+      </div>
+
+      <div class="tip-bar">
+        <span>💡 Совет: нажмите «Ссылка» у любого пункта — при открытии такой ссылки нужная карточка плавно подсветится.</span>
+        <span id="visibleCounter">Показано разделов: 10</span>
+      </div>
+    </section>
+
+    <div id="rulesContainer"></div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>Ничего не найдено</h3>
+      <p>Попробуйте изменить поисковый запрос или выбрать категорию «Все разделы».</p>
+    </div>
+  </main>
+
+  <footer>
+    ✦ С уважением, команда <strong>Moon eyes</strong> ✦
+  </footer>
+
+  <div class="toast" id="toast">Ссылка скопирована в буфер обмена!</div>
+
+  <script>
+    const rulesData = [
+      {
+        id: "sec-1",
+        number: "РАЗДЕЛ 1",
+        title: "Уважение и личные границы",
+        category: "respect",
+        severity: "normal",
+        rules: [
+          {
+            id: "1.1",
+            text: "Запрещены целенаправленные оскорбления участников, унижения, переход на личности и любые задевающие высказывания в адрес родных или близких."
+          },
+          {
+            id: "1.2",
+            text: "Дружеские подколы и грубоватый юмор допустимы только по взаимному согласию, когда оба собеседника понимают, что общение идёт в шутку."
+          },
+          {
+            id: "1.3",
+            text: "Если участник дал понять или прямо попросил прекратить шутить в его сторону — вы обязаны сразу остановиться, без отговорок «я же просто пошутил»."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание:",
+            items: [
+              { text: "Первое — Мут 30 минут", type: "warn" },
+              { text: "Повтор (3 раза за 3 дня) — Мут 7 дней", type: "warn" },
+              { text: "Систематика — Перманентный бан", type: "ban" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-2",
+        number: "РАЗДЕЛ 2",
+        title: "Буллинг и травля",
+        category: "respect",
+        severity: "severe",
+        rules: [
+          {
+            id: "2.1",
+            text: "Строго запрещены буллинг, коллективная травля, преследование участника по каналам и шутки, выходящие за рамки адекватности."
+          },
+          {
+            id: "2.2",
+            text: "Аргументированная критика поступков, игровых решений или мнения человека не считается оскорблением, если она высказана спокойно и без унижений."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание:",
+            items: [
+              { text: "Первое — Мут 3 дня", type: "warn" },
+              { text: "Повтор — Перманентный бан", type: "ban" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-3",
+        number: "РАЗДЕЛ 3",
+        title: "Конфликты и провокации",
+        category: "conflicts",
+        severity: "severe",
+        rules: [
+          {
+            id: "3.1",
+            text: "Запрещено разводить публичные ссоры, провоцировать участников на агрессию и превращать общий чат в выяснение отношений. Если нужно поспорить — переходите в личные сообщения."
+          },
+          {
+            id: "3.2",
+            text: "Категорически запрещено разжигание розни по признаку расы, национальности, религии, пола, а также политические вбросы и призывы к нарушению законодательства."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание (3.1):",
+            items: [
+              { text: "Первое — Мут 2 часа", type: "warn" },
+              { text: "Повтор — Мут 24 часа", type: "warn" }
+            ]
+          },
+          {
+            label: "Наказание (3.2):",
+            items: [
+              { text: "Первое — Мут 7 дней", type: "warn" },
+              { text: "Повтор — Перманентный бан", type: "ban" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-4",
+        number: "РАЗДЕЛ 4",
+        title: "Спам, флуд и засорение чата",
+        category: "conflicts",
+        severity: "normal",
+        rules: [
+          {
+            id: "4.1",
+            text: "Запрещён спам в любом виде: отправка более 5 одинаковых сообщений, стикеров, гифок или реакций подряд, а также злоупотребление капсом и пингами."
+          },
+          {
+            id: "4.2",
+            text: "Запрещён бессмысленный флуд («стена текста», набор случайных символов), мешающий нормальному общению."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание:",
+            items: [
+              { text: "Первое — Мут 15 минут", type: "warn" },
+              { text: "Повтор — Мут 1 час", type: "warn" },
+              { text: "Спам-боты — Перманентный бан", type: "ban" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-5",
+        number: "РАЗДЕЛ 5",
+        title: "Реклама и самопиар",
+        category: "content",
+        severity: "normal",
+        rules: [
+          {
+            id: "5.1",
+            text: "Запрещена любая реклама сторонних Discord-серверов, Telegram-каналов, стримов, услуг и реферальных ссылок — как в общих чатах, так и в личных сообщениях участникам сервера — без предварительного согласования с администрацией."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание:",
+            items: [
+              { text: "Первое — Варн", type: "warn" },
+              { text: "Повтор — Мут 1 час", type: "warn" },
+              { text: "Систематика или рассылка в ЛС — Перманентный бан", type: "ban" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-6",
+        number: "РАЗДЕЛ 6",
+        title: "Уважение к модерации и оформление профиля",
+        category: "security",
+        severity: "normal",
+        rules: [
+          {
+            id: "6.1",
+            text: "Действия и решения модераторов не обсуждаются и не оспариваются в общих чатах — для вопросов и апелляций есть личные сообщения или тикеты."
+          },
+          {
+            id: "6.2",
+            text: "Запрещены никнеймы, статусы и аватарки с оскорблениями, 18+ элементами, рекламой или провокациями."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание:",
+            items: [
+              { text: "Первое — Варн / просьба сменить профиль", type: "warn" },
+              { text: "Повтор или отказ сменить профиль — Перманентный бан", type: "ban" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-7",
+        number: "РАЗДЕЛ 7",
+        title: "Контент 18+ и шок-материалы",
+        category: "content",
+        severity: "severe",
+        rules: [
+          {
+            id: "7.1",
+            text: "Запрещены порнография, эротика, расчленёнка, живодерство, скримеры и любой другой неприемлемый контент, связанный с насилием."
+          },
+          {
+            id: "7.2",
+            text: "Шутки и мемы «на грани» также должны оставаться в рамках здравого смысла."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание:",
+            items: [
+              { text: "Первое — Мут 24 часа с удалением контента", type: "warn" },
+              { text: "Систематика (более 3 раз) или жёсткий шок-контент — Перманентный бан", type: "ban" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-8",
+        number: "РАЗДЕЛ 8",
+        title: "Скам, личные данные и обход наказаний",
+        category: "security",
+        severity: "severe",
+        rules: [
+          {
+            id: "8.1",
+            text: "Запрещены любые виды мошенничества, фишинговые ссылки, обман при обмене или сделках и выманивание аккаунтов."
+          },
+          {
+            id: "8.2",
+            text: "Запрещён деанон — публикация чужих фото, адресов, телефонов и любой личной информации без прямого согласия человека."
+          },
+          {
+            id: "8.3",
+            text: "Запрещён обход мута или бана через твинк-аккаунты — попытка обхода автоматически превращает временное наказание в перманентное."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание:",
+            items: [
+              { text: "Сразу Перманентный бан основного и всех обходных аккаунтов", type: "ban" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-9",
+        number: "РАЗДЕЛ 9",
+        title: "Голосовые и ивенты",
+        category: "voice",
+        severity: "normal",
+        rules: [
+          {
+            id: "9.1",
+            text: "В голосовых комнатах запрещены саундпад-спам, громкие крики в микрофон, намеренное создание помех и включение музыки без согласия остальных участников комнаты."
+          },
+          {
+            id: "9.2",
+            text: "На серверных ивентах запрещено перебивать ведущего, срывать игру и нарушать регламент мероприятия."
+          }
+        ],
+        punishments: [
+          {
+            label: "Наказание (9.1):",
+            items: [
+              { text: "Первое — Мут 30 минут", type: "warn" },
+              { text: "Повтор — Мут 2 часа", type: "warn" }
+            ]
+          },
+          {
+            label: "Наказание (9.2):",
+            items: [
+              { text: "Первое — Кик с ивента / канала", type: "warn" },
+              { text: "Повтор — Мут 7 дней", type: "warn" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sec-10",
+        number: "РАЗДЕЛ 10",
+        title: "Общие положения",
+        category: "general",
+        severity: "info",
+        rules: [
+          {
+            id: "10.1",
+            text: "Вступая на сервер Moon eyes, вы автоматически соглашаетесь с этими правилами. Незнание правил не освобождает от ответственности."
+          },
+          {
+            id: "10.2",
+            text: "Модерация вправе принять меры в нестандартной ситуации, даже если она не описана дословно, руководствуясь здравым смыслом и защитой комфортной атмосферы сервера."
+          },
+          {
+            id: "10.3",
+            text: "Актуальная версия правил всегда закреплена на сайте и в канале #rules."
+          }
+        ],
+        punishments: []
+      }
+    ];
+
+    const container = document.getElementById("rulesContainer");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearch");
+    const categoryButtons = document.querySelectorAll(".cat-btn");
+    const emptyState = document.getElementById("emptyState");
+    const visibleCounter = document.getElementById("visibleCounter");
+    const toast = document.getElementById("toast");
+
+    let currentCategory = "all";
+    let currentQuery = "";
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg);
+      });
+    }
+
+    function renderRules() {
+      container.innerHTML = "";
+      let visibleSections = 0;
+
+      rulesData.forEach(section => {
+        if (currentCategory !== "all" && section.category !== currentCategory) {
+          return;
+        }
+
+        const q = currentQuery.trim().toLowerCase();
+        const filteredRules = section.rules.filter(r => {
+          if (!q) return true;
+          return (
+            r.id.toLowerCase().includes(q) ||
+            r.text.toLowerCase().includes(q) ||
+            section.title.toLowerCase().includes(q)
+          );
+        });
+
+        if (filteredRules.length === 0) return;
+        visibleSections++;
+
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "section-block";
+        sectionEl.id = section.id;
+
+        const rulesHtml = filteredRules.map(rule => `
+          <div class="rule-card" id="rule-${rule.id}">
+            <div class="rule-top">
+              <span class="rule-id-badge">${rule.id}</span>
+              <div class="rule-text">${rule.text}</div>
+              <button class="copy-anchor-btn" data-rule="${rule.id}" title="Скопировать прямую ссылку на пункт ${rule.id}">
+                🔗 Ссылка
+              </button>
+            </div>
+          </div>
+        `).join("");
+
+        let punishmentsHtml = "";
+        if (section.punishments.length > 0) {
+          const lines = section.punishments.map(p => {
+            const tags = p.items.map(item =>
+              `<span class="${item.type === 'ban' ? 'tag-ban' : 'tag-warn'}">${item.text}</span>`
+            ).join(" • ");
+            return `<div class="punishment-line"><span class="p-label">⚖️ ${p.label}</span> ${tags}</div>`;
+          }).join("");
+
+          punishmentsHtml = `<div class="punishment-box ${section.severity}">${lines}</div>`;
+        }
+
+        sectionEl.innerHTML = `
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-num">${section.number}</span>
+              ${section.title}
+            </h2>
+          </div>
+          <div class="rules-list">
+            ${rulesHtml}
+          </div>
+          ${punishmentsHtml}
+        `;
+
+        container.appendChild(sectionEl);
+      });
+
+      emptyState.style.display = visibleSections === 0 ? "block" : "none";
+      visibleCounter.textContent = `Показано разделов: ${visibleSections}`;
+
+      document.querySelectorAll(".copy-anchor-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ruleId = btn.getAttribute("data-rule");
+          const url = `${window.location.origin}${window.location.pathname}#rule-${ruleId}`;
+          history.replaceState(null, "", `#rule-${ruleId}`);
+          highlightRuleCard(ruleId);
+          copyText(url, `Ссылка на пункт ${ruleId} скопирована!`);
+        });
+      });
+    }
+
+    function highlightRuleCard(ruleId) {
+      document.querySelectorAll(".rule-card").forEach(c => c.classList.remove("highlighted"));
+      const target = document.getElementById(`rule-${ruleId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => target.classList.add("highlighted"), 100);
+      }
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      currentQuery = e.target.value;
+      clearSearchBtn.classList.toggle("visible", currentQuery.length > 0);
+      renderRules();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      currentQuery = "";
+      clearSearchBtn.classList.remove("visible");
+      renderRules();
+    });
+
+    categoryButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        categoryButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.getAttribute("data-cat");
+        renderRules();
+      });
+    });
+
+    document.getElementById("copyBaseBtn").addEventListener("click", () => {
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      copyText(baseUrl, "Ссылка на страницу правил скопирована!");
+    });
+
+    renderRules();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.location.hash && window.location.hash.startsWith("#rule-")) {
+        const ruleId = window.location.hash.replace("#rule-", "");
+        highlightRuleCard(ruleId);
+      }
+    });
+  </script>
+</body>
+</html>
